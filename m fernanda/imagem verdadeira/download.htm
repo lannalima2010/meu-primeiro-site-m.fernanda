@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="pt-BR" prefix="og: https://ogp.me/ns#">
+
+<head><meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>class RocketLazyLoadScripts{constructor(e){this.triggerEvents=e,this.eventOptions={passive:!0},this.userEventListener=this.triggerListener.bind(this),this.delayedScripts={normal:[],async:[],defer:[]},this.allJQueries=[]}_addUserInteractionListener(e){this.triggerEvents.forEach((t=>window.addEventListener(t,e.userEventListener,e.eventOptions)))}_removeUserInteractionListener(e){this.triggerEvents.forEach((t=>window.removeEventListener(t,e.userEventListener,e.eventOptions)))}triggerListener(){this._removeUserInteractionListener(this),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",this._loadEverythingNow.bind(this)):this._loadEverythingNow()}async _loadEverythingNow(){this._delayEventListeners(),this._delayJQueryReady(this),this._handleDocumentWrite(),this._registerAllDelayedScripts(),this._preloadAllScripts(),await this._loadScriptsFromList(this.delayedScripts.normal),await this._loadScriptsFromList(this.delayedScripts.defer),await this._loadScriptsFromList(this.delayedScripts.async),await this._triggerDOMContentLoaded(),await this._triggerWindowLoad(),window.dispatchEvent(new Event("rocket-allScriptsLoaded"))}_registerAllDelayedScripts(){document.querySelectorAll("script[type=rocketlazyloadscript]").forEach((e=>{e.hasAttribute("src")?e.hasAttribute("async")&&!1!==e.async?this.delayedScripts.async.push(e):e.hasAttribute("defer")&&!1!==e.defer||"module"===e.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(e):this.delayedScripts.normal.push(e):this.delayedScripts.normal.push(e)}))}async _transformScript(e){return await this._requestAnimFrame(),new Promise((t=>{const n=document.createElement("script");let r;[...e.attributes].forEach((e=>{let t=e.nodeName;"type"!==t&&("data-rocket-type"===t&&(t="type",r=e.nodeValue),n.setAttribute(t,e.nodeValue))})),e.hasAttribute("src")?(n.addEventListener("load",t),n.addEventListener("error",t)):(n.text=e.text,t()),e.parentNode.replaceChild(n,e)}))}async _loadScriptsFromList(e){const t=e.shift();return t?(await this._transformScript(t),this._loadScriptsFromList(e)):Promise.resolve()}_preloadAllScripts(){var e=document.createDocumentFragment();[...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async].forEach((t=>{const n=t.getAttribute("src");if(n){const t=document.createElement("link");t.href=n,t.rel="preload",t.as="script",e.appendChild(t)}})),document.head.appendChild(e)}_delayEventListeners(){let e={};function t(t,n){!function(t){function n(n){return e[t].eventsToRewrite.indexOf(n)>=0?"rocket-"+n:n}e[t]||(e[t]={originalFunctions:{add:t.addEventListener,remove:t.removeEventListener},eventsToRewrite:[]},t.addEventListener=function(){arguments[0]=n(arguments[0]),e[t].originalFunctions.add.apply(t,arguments)},t.removeEventListener=function(){arguments[0]=n(arguments[0]),e[t].originalFunctions.remove.apply(t,arguments)})}(t),e[t].eventsToRewrite.push(n)}function n(e,t){let n=e[t];Object.defineProperty(e,t,{get:()=>n||function(){},set(r){e["rocket"+t]=n=r}})}t(document,"DOMContentLoaded"),t(window,"DOMContentLoaded"),t(window,"load"),t(window,"pageshow"),t(document,"readystatechange"),n(document,"onreadystatechange"),n(window,"onload"),n(window,"onpageshow")}_delayJQueryReady(e){let t=window.jQuery;Object.defineProperty(window,"jQuery",{get:()=>t,set(n){if(n&&n.fn&&!e.allJQueries.includes(n)){n.fn.ready=n.fn.init.prototype.ready=function(t){e.domReadyFired?t.bind(document)(n):document.addEventListener("rocket-DOMContentLoaded",(()=>t.bind(document)(n)))};const t=n.fn.on;n.fn.on=n.fn.init.prototype.on=function(){if(this[0]===window){function e(e){return e.split(" ").map((e=>"load"===e||0===e.indexOf("load.")?"rocket-jquery-load":e)).join(" ")}"string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=e(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach((t=>{delete Object.assign(arguments[0],{[e(t)]:arguments[0][t]})[t]}))}return t.apply(this,arguments),this},e.allJQueries.push(n)}t=n}})}async _triggerDOMContentLoaded(){this.domReadyFired=!0,await this._requestAnimFrame(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._requestAnimFrame(),window.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._requestAnimFrame(),document.dispatchEvent(new Event("rocket-readystatechange")),await this._requestAnimFrame(),document.rocketonreadystatechange&&document.rocketonreadystatechange()}async _triggerWindowLoad(){await this._requestAnimFrame(),window.dispatchEvent(new Event("rocket-load")),await this._requestAnimFrame(),window.rocketonload&&window.rocketonload(),await this._requestAnimFrame(),this.allJQueries.forEach((e=>e(window).trigger("rocket-jquery-load"))),window.dispatchEvent(new Event("rocket-pageshow")),await this._requestAnimFrame(),window.rocketonpageshow&&window.rocketonpageshow()}_handleDocumentWrite(){const e=new Map;document.write=document.writeln=function(t){const n=document.currentScript,r=document.createRange(),i=n.parentElement;let o=e.get(n);void 0===o&&(o=n.nextSibling,e.set(n,o));const a=document.createDocumentFragment();r.setStart(a,0),a.appendChild(r.createContextualFragment(t)),i.insertBefore(a,o)}}async _requestAnimFrame(){return new Promise((e=>requestAnimationFrame(e)))}static run(){const e=new RocketLazyLoadScripts(["keydown","mousemove","touchmove","touchstart","touchend","wheel"]);e._addUserInteractionListener(e)}}RocketLazyLoadScripts.run();</script>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+    
+  <link rel="canonical" href="https://www.handtalk.me/br/blog/igualdade-e-equidade/" />
+
+  <link rel="preconnect" href="https://d335luupugsy2.cloudfront.net" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="preconnect" href="https://plugin.handtalk.me">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://plugin.handtalk.me/web/latest/handtalk.min.js" as="script">
+
+  <link rel="preload" href="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/webfonts/Lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/webfonts/Lato-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/webfonts/Raleway.woff2" as="font" type="font/woff2" crossorigin>
+
+  <title>Igualdade e Equidade: o que é, e como funcionam na prática?</title><link rel="stylesheet" href="https://www.handtalk.me/br/wp-content/cache/min/8/003420849d26cd46007a17d5f10ad981.css" media="all" data-minify="1" />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	
+		<!-- All in One SEO 4.8.7.2 - aioseo.com -->
+	<meta name="description" content="Descubra a diferença entre igualdade e equidade. Dois conceitos que muitas vezes são confundidos, mas que possuem definições e intenções distintas entre eles." />
+	<meta name="robots" content="max-image-preview:large" />
+	<meta name="author" content="Rosi Bertaglia"/>
+	<meta name="generator" content="All in One SEO (AIOSEO) 4.8.7.2" />
+		<meta property="og:locale" content="pt_BR" />
+		<meta property="og:site_name" content="Hand Talk - Acessibilidade Digital em Línguas de Sinais" />
+		<meta property="og:type" content="article" />
+		<meta property="og:title" content="Igualdade e Equidade: o que é, e como funcionam na prática?" />
+		<meta property="og:description" content="Descubra a diferença entre igualdade e equidade. Dois conceitos que muitas vezes são confundidos, mas que possuem definições e intenções distintas entre eles." />
+		<meta property="article:published_time" content="2023-03-23T22:10:53+00:00" />
+		<meta property="article:modified_time" content="2024-12-02T19:32:40+00:00" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content="Igualdade e Equidade: o que é, e como funcionam na prática?" />
+		<meta name="twitter:description" content="Descubra a diferença entre igualdade e equidade. Dois conceitos que muitas vezes são confundidos, mas que possuem definições e intenções distintas entre eles." />
+		<script type="application/ld+json" class="aioseo-schema">
+			{"@context":"https:\/\/schema.org","@graph":[{"@type":"BlogPosting","@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#blogposting","name":"Igualdade e Equidade: o que \u00e9, e como funcionam na pr\u00e1tica?","headline":"Igualdade e Equidade: o que \u00e9, e como funcionam na pr\u00e1tica?","author":{"@id":"https:\/\/www.handtalk.me\/br\/blog\/author\/rosibertaglia\/#author"},"publisher":{"@id":"https:\/\/www.handtalk.me\/br\/#organization"},"image":{"@type":"ImageObject","url":"https:\/\/www.handtalk.me\/br\/wp-content\/uploads\/sites\/8\/2023\/03\/capa-blogpost-igualdade_equidade.png","width":900,"height":601,"caption":"Capa blogpost igualdade e equidade. Imagem retangular na horizontal com o fundo na cor roxa. Ao centro existe a ilusta\u00e7\u00e3o de diferentes pessoas sobre alguns pilares. Ao lado esquerdo tr\u00eas pilares de um mesmo tamanho em que pessoas ficam em diferentes alturas. Ao lado direito, pilares de tamanhos diferentes, mas que deixam todas em um mesmo n\u00edvel de altura."},"datePublished":"2023-03-23T19:10:53-03:00","dateModified":"2024-12-02T16:32:40-03:00","inLanguage":"pt-BR","mainEntityOfPage":{"@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#webpage"},"isPartOf":{"@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#webpage"},"articleSection":"Diversidade e Inclus\u00e3o, diversidade, equidade, equidade no trabalho, igualdade, igualdade no trabalho, inclus\u00e3o, lideran\u00e7as inclusivas, preconceito"},{"@type":"BreadcrumbList","@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#breadcrumblist","itemListElement":[{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br#listItem","position":1,"name":"In\u00edcio","item":"https:\/\/www.handtalk.me\/br","nextItem":{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br\/blog\/#listItem","name":"Blog"}},{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br\/blog\/#listItem","position":2,"name":"Blog","item":"https:\/\/www.handtalk.me\/br\/blog\/","nextItem":{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br\/blog\/categoria\/diversidade-e-inclusao\/#listItem","name":"Diversidade e Inclus\u00e3o"},"previousItem":{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br#listItem","name":"In\u00edcio"}},{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br\/blog\/categoria\/diversidade-e-inclusao\/#listItem","position":3,"name":"Diversidade e Inclus\u00e3o","item":"https:\/\/www.handtalk.me\/br\/blog\/categoria\/diversidade-e-inclusao\/","nextItem":{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#listItem","name":"Igualdade e Equidade: o que \u00e9, e como funcionam na pr\u00e1tica?"},"previousItem":{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br\/blog\/#listItem","name":"Blog"}},{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#listItem","position":4,"name":"Igualdade e Equidade: o que \u00e9, e como funcionam na pr\u00e1tica?","previousItem":{"@type":"ListItem","@id":"https:\/\/www.handtalk.me\/br\/blog\/categoria\/diversidade-e-inclusao\/#listItem","name":"Diversidade e Inclus\u00e3o"}}]},{"@type":"Organization","@id":"https:\/\/www.handtalk.me\/br\/#organization","name":"Hand Talk","description":"Acessibilidade Digital em L\u00ednguas de Sinais","url":"https:\/\/www.handtalk.me\/br\/"},{"@type":"Person","@id":"https:\/\/www.handtalk.me\/br\/blog\/author\/rosibertaglia\/#author","url":"https:\/\/www.handtalk.me\/br\/blog\/author\/rosibertaglia\/","name":"Rosi Bertaglia"},{"@type":"WebPage","@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#webpage","url":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/","name":"Igualdade e Equidade: o que \u00e9, e como funcionam na pr\u00e1tica?","description":"Descubra a diferen\u00e7a entre igualdade e equidade. Dois conceitos que muitas vezes s\u00e3o confundidos, mas que possuem defini\u00e7\u00f5es e inten\u00e7\u00f5es distintas entre eles.","inLanguage":"pt-BR","isPartOf":{"@id":"https:\/\/www.handtalk.me\/br\/#website"},"breadcrumb":{"@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#breadcrumblist"},"author":{"@id":"https:\/\/www.handtalk.me\/br\/blog\/author\/rosibertaglia\/#author"},"creator":{"@id":"https:\/\/www.handtalk.me\/br\/blog\/author\/rosibertaglia\/#author"},"image":{"@type":"ImageObject","url":"https:\/\/www.handtalk.me\/br\/wp-content\/uploads\/sites\/8\/2023\/03\/capa-blogpost-igualdade_equidade.png","@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#mainImage","width":900,"height":601,"caption":"Capa blogpost igualdade e equidade. Imagem retangular na horizontal com o fundo na cor roxa. Ao centro existe a ilusta\u00e7\u00e3o de diferentes pessoas sobre alguns pilares. Ao lado esquerdo tr\u00eas pilares de um mesmo tamanho em que pessoas ficam em diferentes alturas. Ao lado direito, pilares de tamanhos diferentes, mas que deixam todas em um mesmo n\u00edvel de altura."},"primaryImageOfPage":{"@id":"https:\/\/www.handtalk.me\/br\/blog\/igualdade-e-equidade\/#mainImage"},"datePublished":"2023-03-23T19:10:53-03:00","dateModified":"2024-12-02T16:32:40-03:00"},{"@type":"WebSite","@id":"https:\/\/www.handtalk.me\/br\/#website","url":"https:\/\/www.handtalk.me\/br\/","name":"Hand Talk","description":"Acessibilidade Digital em L\u00ednguas de Sinais","inLanguage":"pt-BR","publisher":{"@id":"https:\/\/www.handtalk.me\/br\/#organization"}}]}
+		</script>
+		<!-- All in One SEO -->
+
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+
+<link rel="alternate" type="application/rss+xml" title="Feed para Hand Talk &raquo;" href="https://www.handtalk.me/br/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Feed de comentários para Hand Talk &raquo;" href="https://www.handtalk.me/br/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Feed de comentários para Hand Talk &raquo; Igualdade e Equidade: o que é, e como funcionam na prática?" href="https://www.handtalk.me/br/blog/igualdade-e-equidade/feed/" />
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+
+<style id='wp-block-library-theme-inline-css'>
+.wp-block-audio :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-audio :where(figcaption){color:#ffffffa6}.wp-block-audio{margin:0 0 1em}.wp-block-code{border:1px solid #ccc;border-radius:4px;font-family:Menlo,Consolas,monaco,monospace;padding:.8em 1em}.wp-block-embed :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-embed :where(figcaption){color:#ffffffa6}.wp-block-embed{margin:0 0 1em}.blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:#ffffffa6}:root :where(.wp-block-image figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme :root :where(.wp-block-image figcaption){color:#ffffffa6}.wp-block-image{margin:0 0 1em}.wp-block-pullquote{border-bottom:4px solid;border-top:4px solid;color:currentColor;margin-bottom:1.75em}.wp-block-pullquote cite,.wp-block-pullquote footer,.wp-block-pullquote__citation{color:currentColor;font-size:.8125em;font-style:normal;text-transform:uppercase}.wp-block-quote{border-left:.25em solid;margin:0 0 1.75em;padding-left:1em}.wp-block-quote cite,.wp-block-quote footer{color:currentColor;font-size:.8125em;font-style:normal;position:relative}.wp-block-quote:where(.has-text-align-right){border-left:none;border-right:.25em solid;padding-left:0;padding-right:1em}.wp-block-quote:where(.has-text-align-center){border:none;padding-left:0}.wp-block-quote.is-large,.wp-block-quote.is-style-large,.wp-block-quote:where(.is-style-plain){border:none}.wp-block-search .wp-block-search__label{font-weight:700}.wp-block-search__button{border:1px solid #ccc;padding:.375em .625em}:where(.wp-block-group.has-background){padding:1.25em 2.375em}.wp-block-separator.has-css-opacity{opacity:.4}.wp-block-separator{border:none;border-bottom:2px solid;margin-left:auto;margin-right:auto}.wp-block-separator.has-alpha-channel-opacity{opacity:1}.wp-block-separator:not(.is-style-wide):not(.is-style-dots){width:100px}.wp-block-separator.has-background:not(.is-style-dots){border-bottom:none;height:1px}.wp-block-separator.has-background:not(.is-style-wide):not(.is-style-dots){height:2px}.wp-block-table{margin:0 0 1em}.wp-block-table td,.wp-block-table th{word-break:normal}.wp-block-table :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-table :where(figcaption){color:#ffffffa6}.wp-block-video :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-video :where(figcaption){color:#ffffffa6}.wp-block-video{margin:0 0 1em}:root :where(.wp-block-template-part.has-background){margin-bottom:0;margin-top:0;padding:1.25em 2.375em}
+</style>
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+
+
+<style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #212121;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #f5f5f5;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--orange: #F06F06;--wp--preset--color--006666: #006666;--wp--preset--color--yellow: #fcc002;--wp--preset--color--5-b-69-c-2: #5b69c2;--wp--preset--color--009-d-7-a: #009d7a;--wp--preset--color--ae-8401: #ae8401;--wp--preset--color--0893-d-3: #0893d3;--wp--preset--color--00-e-9-b-4: #00e9b4;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+
+
+
+
+<script type="rocketlazyloadscript" src="https://www.handtalk.me/br/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js" defer></script>
+<script type="rocketlazyloadscript" src="https://www.handtalk.me/br/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js" defer></script>
+<link rel="https://api.w.org/" href="https://www.handtalk.me/br/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.handtalk.me/br/wp-json/wp/v2/posts/7277" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.handtalk.me/br/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://www.handtalk.me/br/?p=7277' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.handtalk.me/br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.handtalk.me%2Fbr%2Fblog%2Figualdade-e-equidade%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.handtalk.me/br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.handtalk.me%2Fbr%2Fblog%2Figualdade-e-equidade%2F&#038;format=xml" />
+<meta name="generator" content="Site Kit by Google 1.163.0" /><style>
+    .posts-loop article header.entry-header .formats a.format-case {background-color: #f06f06;color: #ffffff;}.posts-loop article header.entry-header .formats a.format-e-book {background-color: #5B69C2;color: ;}.posts-loop article header.entry-header .formats a.format-kit {background-color: #48c1f8;color: #ffffff;}.posts-loop article header.entry-header .formats a.format-videos-e-eventos {background-color: #00e9b4;color: #ffffff;}
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Igualdade e Equidade: o que é, e como funcionam na prática?","description":"Infelizmente, há muita segregação e desigualdade social atualmente. Na realidade, sempre houve, em alguns momentos essa característica é mais intensa, em outros mais amena, mas sempre presente. Para solucionar esse problema são traçadas estratégias políticas e socioeconômicas com o objetivo de promover a igualdade ou equidade na sociedade. Esses dois conceitos são próximos e muitas [&hellip;]","url":"https://www.handtalk.me/br/blog/igualdade-e-equidade/","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.handtalk.me/br/blog/igualdade-e-equidade/"},"datePublished":"2023-03-23T19:10:53-03:00","dateModified":"2024-12-02T16:32:40-03:00","author":{"@type":"Person","name":"","url":"https://www.handtalk.me/br/blog/author/"},"publisher":{"@type":"Organization","name":"Hand Talk","logo":{"@type":"ImageObject","url":"https://www.handtalk.me/br/wp-content/uploads/sites/8/2022/02/Grupo-4225.png"}},"inLanguage":"pt-BR","image":"https://www.handtalk.me/br/wp-content/uploads/sites/8/2023/03/capa-blogpost-igualdade_equidade.png"}</script>
+<!-- Google Tag Manager -->
+<script type="rocketlazyloadscript">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3HDVSSD');</script>
+<!-- End Google Tag Manager -->
+
+<meta name="facebook-domain-verification" content="ysfpjoktkj7zitvdjeor5phg5fkfj0" /><link rel="icon" href="https://www.handtalk.me/br/wp-content/uploads/sites/8/2021/10/favicon1-48x48.png" sizes="32x32" />
+<link rel="icon" href="https://www.handtalk.me/br/wp-content/uploads/sites/8/2021/10/favicon1.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.handtalk.me/br/wp-content/uploads/sites/8/2021/10/favicon1.png" />
+<meta name="msapplication-TileImage" content="https://www.handtalk.me/br/wp-content/uploads/sites/8/2021/10/favicon1.png" />
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript></head>
+
+
+<body class="wp-singular post-template-default single single-post postid-7277 single-format-standard wp-theme-hand-talk">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3HDVSSD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  
+  <script>window.addEventListener('DOMContentLoaded', function() {
+    /* ht-modal-early — DO NOT RENAME. Used by WP Rocket exclude-from-delay-JS list. */
+    (function () {
+      function showModal(modal) {
+        if (window.bootstrap && window.bootstrap.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(modal).show();
+          return true;
+        }
+        if (window.jQuery && window.jQuery.fn.modal) {
+          window.jQuery(modal).modal('show');
+          return true;
+        }
+        return false;
+      }
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.length < 2) return;
+        var modal = document.getElementById(href.slice(1));
+        if (!modal || !modal.classList.contains('modal')) return;
+
+        e.preventDefault();
+
+        if (showModal(modal)) return;
+
+        // Bootstrap/jQuery not loaded yet (WP Rocket delay) — retry up to ~10s
+        var attempts = 0;
+        var interval = setInterval(function () {
+          attempts++;
+          if (showModal(modal) || attempts > 100) {
+            clearInterval(interval);
+          }
+        }, 100);
+      }, true);
+    })();
+  });</script>
+
+  <script>
+    /* ht-rd-newsletter-a11y — Corrige problemas de a11y/SEO reportados pelo
+     * Lighthouse em forms da RD Station.
+     *
+     * Escopo dividido:
+     *  (A) a.select2-choice — global (todos os Select2 do site, sempre RD)
+     *      A classe .select2-choice só existe em dropdowns Select2 e o Select2
+     *      não depende do href pra funcionar (usa event handlers no container).
+     *  (B) img.flag, input[role="button"], honeypots — só newsletter
+     *      (escopado por [id^="newsletter-home-site-"]).
+     *
+     * Rollback: remover este <script> block. */
+    (function () {
+      var NEWSLETTER_SEL = '[id^="newsletter-home-site-"]';
+      var scanTimeout;
+
+      // (A) GLOBAL — remove href de anchors não-navegáveis do RD/Select2.
+      //   Cobre: Select2 dropdowns (a.select2-choice) e CTAs de popup RD
+      //   (a.rdstation-popup-js-cta-button com href="http://" placeholder).
+      function fixSelect2Anchors(root) {
+        try {
+          var selectors = [
+            'a.select2-choice:not([data-ht-newsletter-fixed])',
+            'a.rdstation-popup-js-cta-button:not([data-ht-newsletter-fixed])',
+            'a[href="http://"]:not([data-ht-newsletter-fixed])',
+            'a[href="https://"]:not([data-ht-newsletter-fixed])'
+          ].join(',');
+          (root || document).querySelectorAll(selectors).forEach(function (a) {
+            a.dataset.htNewsletterFixed = '1';
+            a.setAttribute('data-ht-original-href', a.getAttribute('href') || '');
+            a.removeAttribute('href');
+            if (!a.hasAttribute('role')) a.setAttribute('role', 'button');
+            if (!a.hasAttribute('tabindex')) a.setAttribute('tabindex', '0');
+            a.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+                ev.preventDefault();
+                a.click();
+              }
+            });
+          });
+        } catch (e) {}
+      }
+
+      // (B) NEWSLETTER-ONLY — flag alt, input role, honeypots.
+      function fixNewsletterContainer(container) {
+        try {
+          container.querySelectorAll('img.flag:not([data-ht-newsletter-fixed])').forEach(function (img) {
+            img.dataset.htNewsletterFixed = '1';
+            if (!img.hasAttribute('alt')) img.setAttribute('alt', '');
+          });
+
+          container.querySelectorAll('input[role="button"]:not([data-ht-newsletter-fixed])').forEach(function (input) {
+            input.dataset.htNewsletterFixed = '1';
+            input.removeAttribute('role');
+            input.removeAttribute('aria-haspopup');
+          });
+
+          container.querySelectorAll('input[readonly][tabindex="-1"]:not([data-ht-newsletter-fixed]), input[name="emP7yF13ld"]:not([data-ht-newsletter-fixed]), input[name="sh0uldN07ch4ng3"]:not([data-ht-newsletter-fixed])').forEach(function (input) {
+            input.dataset.htNewsletterFixed = '1';
+            input.setAttribute('aria-hidden', 'true');
+            if (!input.hasAttribute('aria-label')) input.setAttribute('aria-label', 'Anti-spam');
+          });
+        } catch (e) {}
+      }
+
+      function scan() {
+        try {
+          fixSelect2Anchors(document);
+          document.querySelectorAll(NEWSLETTER_SEL).forEach(fixNewsletterContainer);
+        } catch (e) {}
+      }
+
+      function debouncedScan() {
+        clearTimeout(scanTimeout);
+        scanTimeout = setTimeout(scan, 200);
+      }
+
+      // Espera 2s após DOMReady pra deixar o RD/Select2 inicializar antes de tocar.
+      function start() {
+        setTimeout(function () {
+          scan();
+          try {
+            new MutationObserver(debouncedScan).observe(document.body, { childList: true, subtree: true });
+          } catch (e) {}
+        }, 2000);
+      }
+
+      if (document.body) start();
+      else document.addEventListener('DOMContentLoaded', start);
+    })();
+  </script>
+
+  <!-- <a href="#main" class="visually-hidden-focusable">Skip to main content</a> -->
+
+  
+      <style>
+        .header_desktop .nav-container {
+          max-width: 1440px;
+          padding: 0 40px;
+        }
+
+        header.header_desktop {
+          background-color: #fff;
+          border: 1px solid #BDBDBD;
+          position: relative;
+          z-index: 100;
+          min-height: 64px;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+        }
+
+        .menu-item-txt {
+          display: flex;
+          flex-direction: row;
+          gap: 8px;
+          margin-bottom: 4px;
+        }
+
+        .menu-item-title {
+          margin: 0;
+          font-family: Lato;
+          font-weight: 700;
+          font-size: 16px;
+          line-height: 130%;
+          color: #2E2E2E;
+        }
+
+        .menu-item-subtitle {
+          font-family: Lato;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 130%;
+          letter-spacing: 0%;
+          color: #656565;
+          margin: 0;
+        }
+
+        .menu-item-txt img {
+          width: 20px;
+          height: 20px;
+        }
+
+        @media only screen and (max-width: 899px) {
+          .nav-container {
+            flex-direction: column;
+            padding: 12px 32px !important;
+            gap: 4px;
+            text-align: center;
+          }
+
+          .logo-container {
+            text-align: center;
+          }
+
+          .custom-desktop-nav .custom-submenu {
+            top: 102px !important;
+          }
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        /* Menu Desktop */
+        .custom-desktop-nav .custom-submenu {
+          padding: 0;
+          transition: max-height 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .custom-mobile-nav .custom-submenu {
+          padding-left: 15px;
+          transition: max-height 0.3s ease
+        }
+
+        .custom-desktop-nav {
+          display: none;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          height: 100%;
+        }
+
+        .custom-desktop-nav .custom-nav-item {
+          position: static;
+          height: 100%;
+          display: flex;
+          align-items: center;
+        }
+
+        .custom-desktop-nav .custom-nav-button {
+          background: none;
+          border: none;
+          padding: 12px;
+          cursor: pointer;
+          transition: all 0.3s;
+          display: flex;
+          align-items: center;
+          height: 45px;
+          font-family: Lato;
+          font-weight: 700;
+          font-size: 16px;
+          line-height: 130%;
+          color: #2E2E2E;
+        }
+
+        .custom-desktop-nav .custom-nav-button::after {
+          content: url('https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-down.png');
+          margin-left: 4px;
+          height: 15px;
+        }
+
+        .custom-desktop-nav .custom-nav-button[aria-expanded="true"]::after {
+          content: url('https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-up.png');
+          height: 15px;
+          margin-left: 4px;
+        }
+
+        .custom-desktop-nav .custom-nav-button:focus,
+        .custom-mobile-nav .custom-submenu a:focus {
+          background-color: white;
+          outline: none;
+          border: 1px solid #C64F01;
+          border-radius: 8px;
+        }
+
+        .custom-desktop-nav .custom-nav-button:hover,
+        .custom-mobile-nav .custom-submenu a:hover {
+          background: rgba(0, 0, 0, 0.05);
+          border-radius: 8px;
+          color: #C64F01;
+        }
+
+        .custom-desktop-nav .custom-submenu {
+          position: absolute;
+          left: -1px;
+          top: 63px;
+          width: 100vw;
+          background-color: #FFFFFF;
+          list-style: none;
+          margin: 0;
+          max-height: 0;
+          overflow: hidden;
+          transition:
+            max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+            padding 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.05s,
+            box-shadow 0.15s linear;
+          z-index: 99;
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 21px;
+          will-change: max-height, padding;
+          transform: translateZ(0);
+        }
+
+        .custom-desktop-nav .custom-submenu li {
+          width: 280px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          min-height: 85px;
+        }
+
+        .custom-desktop-nav .custom-submenu a {
+          display: block;
+          padding: 12px;
+          color: white;
+          text-decoration: none;
+          transition: background-color 0.3s;
+          border-radius: 4px;
+        }
+
+        .custom-desktop-nav .custom-submenu a:hover {
+          background: rgba(0, 0, 0, 0.05);
+        }
+
+        .custom-desktop-nav .custom-submenu a:focus {
+          border: 1px solid #C64F01;
+          outline: 0;
+        }
+
+        .custom-mobile-container {
+          display: none;
+          position: absolute;
+          top: 65px;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          background-color: #FFFFFF;
+          z-index: 1000;
+          overflow-y: auto;
+        }
+
+        .custom-mobile-nav {
+          list-style: none;
+          padding: 16px;
+          margin: 0;
+        }
+
+        .separator {
+          width: 1px !important;
+          height: 85px;
+          background-color: #BDBDBD;
+        }
+
+        .custom-mobile-nav .custom-nav-button {
+          background: none;
+          border: none;
+          padding: 12px;
+          width: 100%;
+          text-align: left;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+          font-family: Lato;
+          font-weight: 700;
+          font-size: 16px;
+          line-height: 130%;
+          color: #2E2E2E;
+        }
+
+        .custom-mobile-nav .custom-nav-button::after {
+          content: url('https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-down.png');
+          font-size: 1.5rem;
+          transition: transform 0.3s;
+        }
+
+        .custom-mobile-nav .custom-nav-button[aria-expanded="true"]::after {
+          content: url('https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-up.png');
+        }
+
+        .custom-mobile-nav .custom-submenu {
+          list-style: none;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease-out;
+          padding-left: 16px;
+          margin: 0;
+        }
+
+        .custom-mobile-nav .custom-submenu a {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          padding: 12px;
+          border-radius: 8px;
+          text-decoration: none;
+          transition: color 0.3s;
+          font-family: Lato;
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 130%;
+          color: #2E2E2E;
+        }
+
+        /* Botões */
+        #custom-mobile-toggle {
+          display: none;
+          background: none;
+          border: none;
+          font-size: 1.8rem;
+          cursor: pointer;
+          padding: 0 15px;
+          height: 64px;
+        }
+
+        #custom-mobile-toggle i {
+          color: #2E2E2E;
+          font-weight: 300 !important;
+        }
+
+        #custom-mobile-close {
+          position: absolute;
+          top: 15px;
+          right: 15px;
+          background: none;
+          border: none;
+          color: white;
+          font-size: 2rem;
+          cursor: pointer;
+        }
+
+        .nav-container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          height: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+
+        #curadoria-submenu-desktop ul {
+          padding: 0;
+        }
+
+        #curadoria-submenu-desktop ul li {
+          display: flex;
+          flex-direction: column;
+        }
+
+        #curadoria-submenu-desktop ul li a {
+          font-family: Lato;
+          font-weight: 700;
+          font-size: 16px;
+          line-height: 130%;
+          color: #2E2E2E;
+        }
+
+        #curadoria-submenu-desktop ul li span {
+          font-family: Lato;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 130%;
+          color: #656565;
+        }
+
+        #content-submenu ul li {
+          display: flex;
+          flex-direction: row;
+          gap: 4px;
+          min-height: 45px;
+        }
+
+        .custom-nav-button.active {
+          color: #C64F01 !important;
+        }
+
+        #content-submenu ul li a {
+          padding: 12px;
+          border-radius: 8px;
+        }
+
+        #content-submenu ul {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        #curadoria-submenu-desktop .curadoria_title {
+          display: flex;
+          flex-direction: row;
+          gap: 8px;
+          padding-right: 12px;
+          padding-left: 12px;
+          align-items: center;
+          font-family: Lato;
+          font-weight: 700;
+          font-size: 14px;
+          line-height: 130%;
+          text-transform: uppercase;
+          color: #656565;
+        }
+
+        .curadoria_title img {
+          width: 20px;
+          height: 20px;
+        }
+
+        /* Media Queries */
+
+        @media (max-width: 899px) {
+
+          .ul-submenu-large {
+            flex-wrap: nowrap !important;
+            flex-direction: column !important;
+          }
+
+          .custom-desktop-nav .custom-submenu li {
+            width: fit-content !important;
+          }
+        }
+
+
+        @media (min-width: 690px) {
+          .custom-desktop-nav {
+            display: flex;
+            height: 100%;
+            gap: 4px;
+          }
+
+          #custom-mobile-toggle {
+            display: none;
+          }
+        }
+
+        @media (max-width: 690px) {
+          #custom-mobile-toggle {
+            display: flex;
+            align-items: center;
+          }
+
+          .custom-desktop-nav {
+            display: none;
+          }
+
+          .header_desktop .nav-container {
+            flex-direction: row;
+            padding: 4px 16px !important;
+            height: 64px;
+          }
+
+          .nav-container {
+            text-align: left;
+          }
+
+          .logo-container {
+            text-align: left;
+          }
+
+        }
+      </style>
+
+            <header class="header_desktop">
+        <div class="nav-container custom_container">
+          <style>
+            .logo-container {
+              width: 300px;
+              display: flex;
+              justify-content: flex-start;
+            }
+
+
+            @media (max-width: 899px) {
+              .logo-container {
+                justify-content: center;
+              }
+            }
+
+            @media (max-width: 690px) {
+              .logo-container {
+                justify-content: flex-start;
+              }
+            }
+          </style>
+
+          <div class="logo-container">
+            <div class="logo-anchor">
+              <a id="meu-logotipo" href="https://www.handtalk.me/br/" aria-label="Ir para página inicial">
+                <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/logo-ht-header.svg" alt="Hand Talk" width="123" height="28" aria-hidden="true">
+              </a>
+            </div>
+          </div>
+
+          <ul class="custom-desktop-nav">
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="produtos-submenu-desktop">
+                Soluções
+              </button>
+              <ul id="produtos-submenu-desktop" class="custom-submenu">
+                <li><a href="https://www.handtalk.me/br/plugin/" title="Ir para página de plugin">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Hand Talk Plugin</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Deixe seu site mais acessível com o Hand Talk Plugin</p>
+                  </a></li>
+
+                <li aria-hidden="true" role="presentation" class="separator"></li>
+
+                <li><a href="https://www.handtalk.me/br/aplicativo" title="Conheça o nosso aplicativo">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Hand Talk App</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Aprenda Línguas de Sinais com o Hand Talk App</p>
+                  </a></li>
+              </ul>
+            </li>
+
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="setores-submenu-desktop">
+                Setores
+              </button>
+              <ul id="setores-submenu-desktop" class="custom-submenu">
+                <li><a href="https://www.handtalk.me/br/setores/financas/" title="Ir para o Setor de Finanças">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Finanças</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Reduza riscos financeiros e amplie resultados</p>
+                  </a></li>
+
+                <li aria-hidden="true" role="presentation" class="separator"></li>
+
+                <li><a href="https://www.handtalk.me/br/setores/saude/" title="Ir para o Setor de Saúde">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Saúde</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Mais segurança e acessibilidade na saúde</p>
+                  </a></li>
+
+                <li aria-hidden="true" role="presentation" class="separator"></li>
+
+                <li><a href="https://www.handtalk.me/br/setores/varejo/" title="Ir para o Setor de Varejo">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Varejo</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Amplie suas vendas com inclusão digital</p>
+                  </a></li>
+
+                <li aria-hidden="true" role="presentation" class="separator"></li>
+
+                <li><a href="https://www.handtalk.me/br/setores/manufatura/" title="Ir para o Setor de manufatura">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Manufatura</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Tecnologia e conformidade para indústria</p>
+                  </a></li>
+              </ul>
+            </li>
+            <style>
+              .curadoria-submenu-large {
+                width: 417px !important;
+              }
+
+              .curadoria-submenu-large li {
+                max-width: 200px;
+              }
+
+              .ul-submenu-large {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 16px;
+              }
+            </style>
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="curadoria-submenu-desktop">
+                Publicações
+              </button>
+              <ul id="curadoria-submenu-desktop" class="custom-submenu">
+                <li class="curadoria-submenu-large">
+                  <div class="curadoria_title">
+                    <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-materiais.png" alt="Ícone Ilustrativo" loading="lazy" aria-hidden="true">
+                    Materiais
+                  </div>
+                  <ul class="ul-submenu-large">
+                    <li>
+                      <a href=" https://acessibilidade.handtalk.me/panorama-2024-material-rico" title="Ir para página das pesquisas" target="_blank">
+                        <div>
+                          Pesquisas
+                          <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                        </div>
+                        <span>Pesquisas e estudos para um futuro mais acessível</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://www.handtalk.me/br/conteudos/formato/e-book/" title="Ir para página dos ebooks">
+                        <div>
+                          eBooks
+                          <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                        </div>
+                        <span>Conteúdos completos para ler a qualquer hora</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://www.handtalk.me/br/conteudos/formato/case/" title="Ir para os cases">
+                        <div>
+                          Cases
+                          <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                        </div>
+                        <span>Cases exclusivos de clientes para inspirar suas ações</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://acessibilidade.handtalk.me/panorama-2024-material-rico" title="Ir para o calendário" target="_blank">
+                        <div>
+                          Calendário
+                          <img style="width:15px;height:15px;" src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/external-link-icon.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                        </div>
+                        <span>Celebre diferentes datas de diversidade e inclusão</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <li style="height: 222px;" aria-hidden="true" role="presentation" class="separator"></li>
+
+                <li id="content-submenu">
+                  <div class="curadoria_title">
+                    <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-conteudos.png" alt="Ícone Ilustrativo" loading="lazy" aria-hidden="true">
+                    Conteúdos
+                  </div>
+                  <ul>
+                    <li>
+                      <a href="https://www.handtalk.me/br/blog/" title="Ir para o Blog">
+                        <div>
+                          Blog
+                          <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                        </div>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://www.handtalk.me/br/conteudos/formato/videos-e-eventos/" title="Ir para a página de vídeos">
+                        <div>
+                          Vídeos
+                          <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                        </div>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://www.handtalk.me/br/conteudos/" title="Ir para a página de novidades">
+                        <div>
+                          Novidades
+                          <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                        </div>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://htacademy.handtalk.me/" title="Ir para o site do HT Academy" target="_blank">
+                        <div>
+                          Cursos
+                          <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                        </div>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="sobre-submenu-desktop">
+                A Hand Talk
+              </button>
+              <ul id="sobre-submenu-desktop" class="custom-submenu">
+                <li><a href="https://www.handtalk.me/br/sobre/" title="Saiba mais sobre a Hand Talk">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Sobre nós</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Sua jornada em acessibilidade digital começa aqui</p>
+                  </a></li>
+
+                <li aria-hidden="true" role="presentation" class="separator"></li>
+
+
+                <li><a href="https://handtalk.gupy.io/" title="Ir para o site da Gupy para ver vagas">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Carreiras</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/external-link-icon.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Faça parte do nosso time e mude o mundo com a gente</p>
+                  </a></li>
+
+              </ul>
+            </li>
+
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="eventos-submenu-desktop">
+                Eventos
+              </button>
+              <ul id="eventos-submenu-desktop" class="custom-submenu">
+                <li><a href="https://linkfestival.me/" title="Ir para o site do Link festival" target="_blank">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Link Festival</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/external-link-icon.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Maior evento de acessibilidade digital da América Latina</p>
+                  </a></li>
+
+                <li aria-hidden="true" role="presentation" class="separator"></li>
+
+                <li><a href="https://www.handtalk.me/br/cafe-acessivel-td-impacta/" title="Ir para o Café Acessível">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Café Acessível</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/external-link-icon.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Encontros de conexão e compartilhamento de conhecimento</p>
+                  </a></li>
+              </ul>
+            </li>
+          </ul>
+
+          <button id="custom-mobile-toggle" aria-label="Abrir menu mobile">
+            <i id="mobile-toggle-icon" class="fas fa-bars"></i>
+          </button>
+        </div>
+
+        <div id="custom-mobile-container" class="custom-mobile-container">
+          <button id="custom-mobile-close" aria-label="Fechar menu"></button>
+
+          <ul class="custom-mobile-nav">
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="produtos-submenu-mobile">
+                Soluções
+              </button>
+              <ul id="produtos-submenu-mobile" class="custom-submenu">
+                <li><a href="https://www.handtalk.me/br/plugin/" title="Ir para página de plugin">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Hand Talk Plugin</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Deixe seu site mais acessível com o Hand Talk Plugin</p>
+                  </a></li>
+
+                <li><a href="https://www.handtalk.me/br/aplicativo" title="Conheça o nosso aplicativo">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Hand Talk App</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Aprenda Línguas de Sinais com o Hand Talk App</p>
+                  </a></li>
+
+              </ul>
+            </li>
+
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="setores-submenu-mobile">
+                Setores
+              </button>
+              <ul id="setores-submenu-mobile" class="custom-submenu">
+                <li><a href="https://www.handtalk.me/br/setores/financas/" title="Ir para o Setor de Finanças">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Finanças</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Reduza riscos financeiros e amplie resultados</p>
+                  </a></li>
+
+                <li><a href="https://www.handtalk.me/br/setores/saude/" title="Ir para o Setor de Saúde">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Saúde</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Mais segurança e acessibilidade na saúde</p>
+                  </a></li>
+
+                <li><a href="https://www.handtalk.me/br/setores/varejo/" title="Ir para o Setor de Varejo">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Varejo</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Amplie suas vendas com inclusão digital</p>
+                  </a></li>
+
+                <li><a href="https://www.handtalk.me/br/setores/manufatura/" title="Ir para o Setor de Manufatura">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Manufatura</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Tecnologia e conformidade para indústria</p>
+                  </a></li>
+              </ul>
+            </li>
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="servicos-submenu-mobile">
+                Materiais
+              </button>
+              <ul id="servicos-submenu-mobile" class="custom-submenu">
+                <li>
+                  <a href="https://acessibilidade.handtalk.me/panorama-2024-material-rico" target="_blank" title="Ir para página das pesquisas">
+                    <div>
+                      Pesquisas
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.handtalk.me/br/conteudos/formato/e-book/" title="Ir para página dos ebooks">
+                    <div>
+                      eBooks
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.handtalk.me/br/conteudos/formato/case/" title="Ir para os cases">
+                    <div>
+                      Cases
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://acessibilidade.handtalk.me/panorama-2024-material-rico" title="Ir para o calendário" target="_blank">
+                    <div>
+                      Calendário
+                      <img style="width:15px;height:15px;" src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/external-link-icon.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="conteudos-submenu-mobile">
+                Conteúdos
+              </button>
+              <ul id="conteudos-submenu-mobile" class="custom-submenu">
+                <li>
+                  <a href="https://www.handtalk.me/br/blog/" title="Ir para o Blog">
+                    <div>
+                      Blog
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.handtalk.me/br/conteudos/formato/videos-e-eventos/" title="Ir para a página de vídeos">
+                    <div>
+                      Vídeos
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.handtalk.me/br/conteudos/" title="Ir para a página de novidades">
+                    <div>
+                      Novidades
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://htacademy.handtalk.me/" title="Ir para o site da HT Academy" target="_blank">
+                    <div>
+                      Cursos
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="handtalk-submenu-mobile">
+                A Hand Talk
+              </button>
+              <ul id="handtalk-submenu-mobile" class="custom-submenu">
+                <li><a href="https://www.handtalk.me/br/sobre/" title="Saiba mais sobre a Hand Talk">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Sobre nós</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-menu-arrow-right.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Sua jornada em acessibilidade digital começa aqui</p>
+                  </a></li>
+
+                <li><a href="https://handtalk.gupy.io/" title="Ir para o site da Gupy para ver vagas">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Carreiras</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/external-link-icon.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Faça parte do nosso time e mude o mundo com a gente</p>
+                  </a></li>
+              </ul>
+            </li>
+
+            <li class="custom-nav-item">
+              <button class="custom-nav-button" aria-expanded="false" aria-controls="eventos-submenu-mobile">
+                Eventos
+              </button>
+              <ul id="eventos-submenu-mobile" class="custom-submenu">
+                <li><a href="https://linkfestival.me/" title="Ir para o site do Link festival" target="_blank">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Link Festival</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/external-link-icon.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Maior evento de acessibilidade digital da América Latina</p>
+                  </a></li>
+
+                <li><a href="https://www.handtalk.me/br/cafe-acessivel-td-impacta/" title="Ir para o Café Acessível">
+                    <div class="menu-item-txt">
+                      <p class="menu-item-title">Café Acessível</p>
+                      <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/external-link-icon.png" alt="Ícone ilustrativo" loading="lazy" aria-hidden="true">
+                    </div>
+                    <p class="menu-item-subtitle">Encontros de conexão e compartilhamento de conhecimento</p>
+                  </a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </header>
+
+      <script type="rocketlazyloadscript">
+        document.addEventListener('DOMContentLoaded', function() {
+          // Controle do menu mobile
+          const mobileToggle = document.getElementById('custom-mobile-toggle');
+          const mobileClose = document.getElementById('custom-mobile-close');
+          const mobileContainer = document.getElementById('custom-mobile-container');
+          const toggleIcon = document.getElementById('mobile-toggle-icon');
+
+          mobileToggle.addEventListener('click', function() {
+            if (mobileContainer.style.display === 'block') {
+              mobileContainer.style.display = 'none';
+              document.body.style.overflow = 'auto';
+              toggleIcon.classList.remove('fa-times');
+              toggleIcon.classList.add('fa-bars');
+            } else {
+              mobileContainer.style.display = 'block';
+              document.body.style.overflow = 'hidden';
+              toggleIcon.classList.remove('fa-bars');
+              toggleIcon.classList.add('fa-times');
+            }
+          });
+
+          // Fechar menu mobile
+          mobileClose.addEventListener('click', function() {
+            mobileContainer.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            toggleIcon.classList.remove('fa-times');
+            toggleIcon.classList.add('fa-bars');
+          });
+
+          document.querySelectorAll('.custom-mobile-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+              mobileContainer.style.display = 'none';
+              document.body.style.overflow = 'auto';
+              toggleIcon.classList.remove('fa-times');
+              toggleIcon.classList.add('fa-bars');
+              // Fecha todos os submenus
+              document.querySelectorAll('.custom-nav-submenu').forEach(submenu => {
+                submenu.style.maxHeight = '0';
+                submenu.style.padding = '0';
+                submenu.style.boxShadow = "none";
+              });
+            });
+          });
+
+          // Seleciona todos os botões do menu
+          const navButtons = document.querySelectorAll('.custom-nav-button');
+
+          // Adiciona evento de clique a cada botão
+          navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+              // Remove a classe 'active' de todos os botões
+              navButtons.forEach(btn => btn.classList.remove('active'));
+
+              // Adiciona a classe 'active' apenas ao botão clicado
+              this.classList.add('active');
+            });
+          });
+
+          // Fecha o menu mobile quando um link é clicado (mantendo o destaque)
+          document.querySelectorAll('.custom-mobile-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+              const mobileContainer = document.getElementById('custom-mobile-container');
+              const toggleIcon = document.getElementById('mobile-toggle-icon');
+
+              mobileContainer.style.display = 'none';
+              document.body.style.overflow = 'auto';
+              if (toggleIcon) {
+                toggleIcon.classList.remove('fa-times');
+                toggleIcon.classList.add('fa-bars');
+              }
+            });
+          });
+
+          // Função para controlar submenus
+          function setupSubmenu(button) {
+            button.addEventListener('click', function(e) {
+              e.stopPropagation();
+              const expanded = this.getAttribute('aria-expanded') === 'true';
+              const submenu = document.getElementById(this.getAttribute('aria-controls'));
+              const isMobile = button.closest('.custom-mobile-nav'); // Verifica se é mobile
+
+              // Fecha outros submenus abertos no mesmo nível
+              const parentMenu = this.closest('ul');
+              if (parentMenu) {
+                parentMenu.querySelectorAll('.custom-nav-button[aria-expanded="true"]').forEach(openButton => {
+                  if (openButton !== this) {
+                    openButton.setAttribute('aria-expanded', 'false');
+                    const openSubmenu = document.getElementById(openButton.getAttribute('aria-controls'));
+                    if (openSubmenu) {
+                      openSubmenu.style.maxHeight = '0';
+                      if (!openButton.closest('.custom-mobile-nav')) { // Só aplica padding no desktop
+                        openSubmenu.style.padding = '0';
+                      }
+                      openSubmenu.style.boxShadow = 'none';
+                    }
+                  }
+                });
+              }
+
+              // Alterna o submenu atual
+              this.setAttribute('aria-expanded', !expanded);
+              if (!expanded) {
+                // Animação de ABERTURA
+                submenu.style.maxHeight = submenu.scrollHeight + 150 + 'px';
+                if (!isMobile) { // Aplica padding apenas no desktop
+                  submenu.style.padding = '24px 40px';
+                  submenu.style.boxShadow = '0px 2px 3px rgba(0, 0, 0, 0.15), 0px 6px 10px 4px rgba(0, 0, 0, 0.1)';
+                }
+              } else {
+                // Animação de FECHAMENTO
+                submenu.style.maxHeight = '0';
+                if (!isMobile) { // Remove padding apenas no desktop
+                  submenu.style.padding = '0';
+                  submenu.style.boxShadow = 'none';
+                }
+              }
+            });
+          }
+
+          // Aplicar a todos os botões de submenu (desktop e mobile)
+          document.querySelectorAll('.custom-desktop-nav .custom-nav-button, .custom-mobile-nav .custom-nav-button').forEach(setupSubmenu);
+
+          // Fechar submenus ao clicar fora (desktop)
+          document.addEventListener('click', function(e) {
+            if (!e.target.closest('.custom-nav-item')) {
+              document.querySelectorAll('.custom-nav-button[aria-expanded="true"]').forEach(button => {
+                button.setAttribute('aria-expanded', 'false');
+                const submenu = document.getElementById(button.getAttribute('aria-controls'));
+                if (submenu) {
+                  submenu.style.maxHeight = '0';
+                  submenu.style.padding = '0'; // Reseta o padding
+                  submenu.style.boxShadow = "none";
+                }
+              });
+            }
+          });
+
+          // Fechar submenus ao pressionar Esc
+          document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+              document.querySelectorAll('.custom-nav-button[aria-expanded="true"]').forEach(button => {
+                button.setAttribute('aria-expanded', 'false');
+                const submenu = document.getElementById(button.getAttribute('aria-controls'));
+                if (submenu) {
+                  submenu.style.maxHeight = '0';
+                  submenu.style.padding = '0';
+                  submenu.style.boxShadow = "none"
+                }
+              });
+            }
+          });
+        });
+      </script>
+
+      <main id="main">
+      
+<a class="ht-skip-link" href="#post-content">Ir para o conteúdo</a>
+
+<div class="ht-progress" aria-hidden="true">
+  <div class="ht-progress__bar" data-progress-bar></div>
+</div>
+
+<div class="custom_container py-4">
+  <div class="row">
+    <div class="col-lg-10 offset-lg-1">
+
+            
+      <article id="post-7277" class="content ht-post post-7277 post type-post status-publish format-standard has-post-thumbnail hentry category-diversidade-e-inclusao tag-diversidade tag-equidade tag-equidade-no-trabalho tag-igualdade tag-igualdade-no-trabalho tag-inclusao tag-liderancas-inclusivas tag-preconceito">
+
+        <h1 class="entry-title">Igualdade e Equidade: o que é, e como funcionam na prática?</h1>
+
+        <div class="entry-meta">
+          <div class="row">
+            <div class="col-md-8">
+              <div class="meta-datails">
+                <div class="author-picure">
+                  <img width="96" height="96" src="https://www.handtalk.me/br/wp-content/uploads/sites/8/2022/01/Rosi-1-96x96.jpg" class="avatar avatar-96 photo" alt="Foto de Rosi Bertaglia" decoding="async" srcset="https://www.handtalk.me/br/wp-content/uploads/sites/8/2022/01/Rosi-1-96x96.jpg 96w, https://www.handtalk.me/br/wp-content/uploads/sites/8/2022/01/Rosi-1-150x150.jpg 150w, https://www.handtalk.me/br/wp-content/uploads/sites/8/2022/01/Rosi-1-24x24.jpg 24w, https://www.handtalk.me/br/wp-content/uploads/sites/8/2022/01/Rosi-1-48x48.jpg 48w, https://www.handtalk.me/br/wp-content/uploads/sites/8/2022/01/Rosi-1-300x300.jpg 300w" sizes="(max-width: 96px) 100vw, 96px" />                </div>
+                <div class="meta-data">
+                  <a href="https://www.handtalk.me/br/blog/author/rosibertaglia/" title="Posts de Rosi Bertaglia" rel="author">Rosi Bertaglia</a>                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              
+    <div class="compartilhar">
+      <p>Compartilhar </p>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.handtalk.me/br/blog/igualdade-e-equidade/" target="_blank" rel="noopener" title="Compartilhar no Facebook" aria-label="Compartilhar no Facebook">
+        <span class="fab fa-facebook-f" aria-hidden="true"></span>
+      </a>
+      <a href="http://twitter.com/share?url=https://www.handtalk.me/br/blog/igualdade-e-equidade/" target="_blank" rel="noopener" title="Compartilhar no Twitter" aria-label="Compartilhar no Twitter">
+        <span class="fab fa-twitter" aria-hidden="true"></span>
+      </a>
+      <a href="https://web.whatsapp.com/send?text=https://www.handtalk.me/br/blog/igualdade-e-equidade/" target="_blank" rel="noopener" title="Compartilhar no WhatsApp" aria-label="Compartilhar no WhatsApp">
+        <span class="fab fa-whatsapp" aria-hidden="true"></span>
+      </a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.handtalk.me/br/blog/igualdade-e-equidade/" target="_blank" rel="noopener" title="Compartilhar no LinkedIn" aria-label="Compartilhar no LinkedIn">
+        <span class="fab fa-linkedin" aria-hidden="true"></span>
+      </a>
+    </div>
+
+              </div>
+          </div>
+        </div>
+
+                  <div class="entry-post-thumbnail">
+            <img width="800" height="534" src="https://www.handtalk.me/br/wp-content/uploads/sites/8/2023/03/capa-blogpost-igualdade_equidade.png" class="attachment-large size-large wp-post-image" alt="Capa blogpost igualdade e equidade. Imagem retangular na horizontal com o fundo na cor roxa. Ao centro existe a ilustação de diferentes pessoas sobre alguns pilares. Ao lado esquerdo três pilares de um mesmo tamanho em que pessoas ficam em diferentes alturas. Ao lado direito, pilares de tamanhos diferentes, mas que deixam todas em um mesmo nível de altura." fetchpriority="high" decoding="async" srcset="https://www.handtalk.me/br/wp-content/uploads/sites/8/2023/03/capa-blogpost-igualdade_equidade.png 900w, https://www.handtalk.me/br/wp-content/uploads/sites/8/2023/03/capa-blogpost-igualdade_equidade-300x200.png 300w, https://www.handtalk.me/br/wp-content/uploads/sites/8/2023/03/capa-blogpost-igualdade_equidade-768x513.png 768w" sizes="(max-width: 800px) 100vw, 800px" />          </div>
+        
+        <div id="post-content" class="col-12 ht-post__content entry-content" data-post-content>
+          
+<p>Infelizmente, há muita segregação e desigualdade social atualmente. Na realidade, sempre houve, em alguns momentos essa característica é mais intensa, em outros mais amena, mas sempre presente.</p>
+
+
+
+<p>Para solucionar esse problema são traçadas estratégias políticas e socioeconômicas com o objetivo de promover a igualdade ou equidade na sociedade. Esses dois conceitos são próximos e muitas vezes até confundidos, mas possuem definições e intenções diferentes entre eles.&nbsp;</p>
+
+
+
+<p>Vamos saber um pouco mais? Acompanhe com a gente!</p>
+
+
+
+<p></p>
+
+
+
+<h2 class="wp-block-heading"><strong>O que é igualdade?&nbsp;</strong></h2>
+
+
+
+<p>Durante os últimos anos a igualdade e suas variações se tornaram um assunto comentado, seja em políticas públicas ou questões sociais, econômicas ou ideológicas, mas o que isso significa?</p>
+
+
+
+<p>Em tese, <a href="https://www.handtalk.me/br/blog/inclusao-social/" target="_blank" rel="noopener" title="">igualdade traduz o modo de agir com as pessoas da mesma maneira</a>, sem distinção, garantindo o acesso às mesmas oportunidades para elas. Portanto, a igualdade é baseada na ideia de que nenhuma pessoa deve ser prejudicada devido à alguma condição, origem, crença, convicção, ou qualquer outro motivo semelhante.</p>
+
+
+
+<p>Para abordar o tema igualdade, é necessário contemplar a desigualdade, a qual é o seu antônimo e fator essencial para a existência da igualdade, na prática.</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Exemplo de igualdade</strong></h3>
+
+
+
+<p>A igualdade é aplicada em diversas pautas, principalmente, às lutas de gênero, de pessoas com deficiências e de diferentes etnias. Para incentivá-la, é válido apoiar órgãos que compartilhem desse ideal, e que promovam políticas públicas que a objetivem.&nbsp;</p>
+
+
+
+<p>Além disso, é importante contribuir com pessoas em situações vulneráveis, e cobrar no dia a dia a prática de ações que vão contra à desigualdade de qualquer âmbito.</p>
+
+
+
+<p>Esses são alguns dos modos simples de adotar a igualdade no cotidiano, agora que já ficou esclarecido esse conceito, ficará mais simples compreender o conceito de equidade.</p>
+
+
+
+<p></p>
+
+
+
+<h2 class="wp-block-heading"><strong>O que é equidade?&nbsp;</strong></h2>
+
+
+
+<p>Enquanto a igualdade promove as mesmas oportunidades para todas as pessoas&nbsp; independentes de suas necessidades, a equidade visa o ajuste do desequilíbrio entre elas, considerando suas particularidades e promovendo a equiparação entre os meios de alcançar um mesmo resultado.</p>
+
+
+
+<p>Em outras palavras, a equidade busca sanar as necessidades das pessoas para que elas tenham um verdadeiro acesso, às mesmas oportunidades, adequada e proporcionalmente, considerando todas as circunstâncias que as diferem.</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Exemplo de equidade</strong></h3>
+
+
+
+<p>Na prática, a equidade é aplicada em diversas áreas, por ser um tratamento mais “justo” do que a igualdade, como, por exemplo, em hospitais e emergências, onde os pacientes são classificados de acordo com seu estado de saúde. Assim, o atendimento é por ordem de gravidade e não de chegada. As pessoas que precisam de um tratamento mais urgente possuem prioridade sobre aquelas que estão com um quadro de saúde mais leve, garantindo a mesma oportunidade para ambos, mas adaptadas às suas necessidades individuais.</p>
+
+
+
+<p>Ou como, por exemplo, quando uma pessoa com deficiência é incluída em um grupo de trabalho possuindo todos os materiais necessários para <a href="https://www.handtalk.me/br/blog/capacitismo/" target="_blank" rel="noopener" title="">executar suas tarefas da mesma forma como os demais integrantes do time</a>.&nbsp;</p>
+
+
+
+<p>São apenas algumas das maneiras onde a equidade aparece na sociedade, mas existem diversas formas de promovê-la todos os dias.&nbsp; Porém, se ambas buscam garantir oportunidades idênticas para todos os indivíduos, como diferenciá-las?</p>
+
+
+
+<div style="height:47px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<figure class="wp-block-image size-full"><a href="https://www.handtalk.me/br/aplicativo/" target="_blank" rel=" noreferrer noopener"><img decoding="async" width="750" height="150" src="https://www.handtalk.me/br/wp-content/uploads/sites/8/2025/02/image.png" alt="Fundo laranja. Hugo aparece sorrindo. Dentro de um balão de fala, os dizeres aparecem em destaque &quot;Aprenda uma nova língua com o Hugo!&quot;. Ao seu lado, uma bandeira do Brasil escrito: &quot;Lngua Brasileira de Sinais (Libras)&quot;. Embaixo, uma bandeira dos Estados Unidos e os dizeres &quot;Língua de Sinais Americana (ASL)&quot;. Depois, temos os símbolos das lojas de aplicativo da Apple e da Google." class="wp-image-10888" srcset="https://www.handtalk.me/br/wp-content/uploads/sites/8/2025/02/image.png 750w, https://www.handtalk.me/br/wp-content/uploads/sites/8/2025/02/image-300x60.png 300w" sizes="(max-width: 750px) 100vw, 750px" /></a></figure>
+
+
+
+<div style="height:47px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<h2 class="wp-block-heading"><strong>Qual é a diferença entre equidade e igualdade?&nbsp;</strong></h2>
+
+
+
+<p>O principal fator que as torna semelhantes, é seu objetivo de garantir justiça, porém via estratégias distintas, <strong>a igualdade promove o tratamento igualitário independentemente das necessidades pessoais de cada um.</strong></p>
+
+
+
+<p><strong>Enquanto a equidade, busca igualar as pessoas, promovendo o tratamento focado para as necessidades de cada uma delas, equiparando-as para possuírem as mesmas oportunidades de maneira justa.</strong></p>
+
+
+
+<p>A melhor maneira de visualizar a diferença entre elas, na prática, é através do seguinte exemplo: <strong>se três pessoas com estaturas diferentes receberem escadas de uma mesma altura, cada uma delas, ao subir na escada, ficará com uma altura, mantendo a diferença entre elas.</strong></p>
+
+
+
+<p>Essa seria a representação da igualdade, no caso da equidade, seriam distribuídas escadas com tamanhos distintos, que fossem proporcionais para a altura de cada uma das pessoas, as deixando da mesma altura.</p>
+
+
+
+<p>Fica nítido que a maior distinção entre os conceitos apresentados é que a igualdade observa apenas o resultado, enquanto a equidade abrange a diversidade entre as pessoas e foca nos recursos, necessários para que todas alcancem o resultado de maneira justa.</p>
+
+
+
+<p></p>
+
+
+
+<h2 class="wp-block-heading"><strong>Onde a igualdade e equidade se aplicam?&nbsp;</strong></h2>
+
+
+
+<p>Assim como falamos anteriormente, a igualdade e a equidade podem ser aplicadas em todas as áreas que compõem a sociedade e utilizam das relações interpessoais, sendo constantemente influenciadas pelo contexto em que estão inseridas.</p>
+
+
+
+<p><strong>Veja algumas das áreas em que elas podem ser aplicadas:</strong></p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Igualdade e equidade na educação</strong></h3>
+
+
+
+<p>A equidade na educação se baseia&nbsp; em compreender os diferentes contextos de vida que afetam a vida escolar de um aluno, podendo&nbsp; envolver o poder aquisitivo, gênero, orientação sexual, etnia e até habilidade.</p>
+
+
+
+<p>Reconhecer esses fatores, possibilita a melhora do sistema educacional, e, consequentemente, igualar as oportunidades para todas as pessoas.</p>
+
+
+
+<p>Alguns estudantes precisam de um suporte maior do que outros, se adequar às necessidades individuais é essencial para a criação de pessoas com a mesma base escolar apesar das diversidades.</p>
+
+
+
+<p>Algumas regras impostas por grande parte das instituições de ensino vão contra isso, como a punição por atrasos e códigos de vestimenta, que contribuem para a segregação dos alunos que não possuem os mesmos recursos.</p>
+
+
+
+<p>Sendo os fatores socioeconômicos os que mais afetam na educação e desempenho dos alunos, situações de vulnerabilidade social comprometem a aprendizagem dessas pessoas.</p>
+
+
+
+<p>De modo a nivelar os estudantes, para concorrerem às mesmas oportunidades de maneira justa, <a href="https://www.handtalk.me/br/blog/lei-de-cotas-pcds/" target="_blank" rel="noopener" title="foram criadas algumas medidas, como as cotas">foram criadas algumas medidas, como as cotas</a>, onde as pessoas com contextos de vida semelhantes concorrem separadamente daqueles que foram mais favorecidos durante a educação básica.&nbsp;</p>
+
+
+
+<p>Apesar de contraditório, são recursos como esses que são responsáveis por garantir a igualdade na educação, por meio da equidade.</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Igualdade e equidade na sociedade&nbsp;</strong></h3>
+
+
+
+<p>Existem algumas táticas que podem ser aplicadas para transformar a sociedade em um ambiente mais igualitário, desde ações cotidianas praticadas por cidadãos, até políticas públicas, promovidas visando este fim.</p>
+
+
+
+<p>A urbanização, por exemplo, afeta diretamente as oportunidades que um indivíduo terá acesso, afinal, é um dos principais fatores para o contexto socioeconômico, além de ser um determinante para vagas de emprego disponíveis, serviços e até alcance de renda.</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Igualdade e equidade no trabalho&nbsp;</strong></h3>
+
+
+
+<p>Outro âmbito em que <a href="https://www.handtalk.me/br/blog/como-a-acessibilidade-reflete-os-valores-da-sua-empresa/" target="_blank" rel="noopener" title="">é essencial manter a equidade e igualdade é no mercado de trabalho</a>. Atualmente, é comum existirem processos seletivos com vagas exclusivas para pessoas com deficiência, a fim de incentivar a inclusão, mas para além de processos inclusivos é importante pensar em toda a jornada desses colaboradores.</p>
+
+
+
+<p>As companhias podem e devem possuir uma política de combate ao preconceito e exclusão no ambiente de trabalho e fora dele, que pode englobar religião, gênero, sexualidade, etnia e deficiência.</p>
+
+
+
+<p>A melhor maneira de promover a igualdade no mercado de trabalho é através da imparcialidade nos processos seletivos, assim como, a equivalência de salários, que independem de qualquer questão inerente ao cargo e serviço realizado.</p>
+
+
+
+<p>Mas, alguns fatores podem contribuir para a aplicação da equidade nesse meio, como analisar as métricas internas da empresa, visando identificar se há algum padrão no recrutamento, ou de promoções, que esteja excluindo algum grupo.</p>
+
+
+
+<p>A imparcialidade é indiscutível para os critérios avaliativos dos profissionais, ou durante qualquer processo seletivo, as opiniões não podem interferir em qualquer decisão, apenas o mérito deve ser adotado como critério.</p>
+
+
+
+<p></p>
+
+
+
+<h2 class="wp-block-heading"><strong>Como promover a equidade no ambiente corporativo?&nbsp;</strong></h2>
+
+
+
+<p>O ambiente corporativo deve, obrigatoriamente, ser neutro, sem promover nenhum tipo de preconceito ou desigualdade entre os profissionais, mas como colocar isso em prática?</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Sensibilizar as equipe</strong>s</h3>
+
+
+
+<p>🔹A sensibilização acerca da desigualdade e empatia são palavras-chave para promover a equidade em qualquer ambiente.</p>
+
+
+
+<p>🔹É possível abordar o tema em treinamentos, palestras, cursos e incentivos, para os profissionais saberem como colocá-la em prática, no cotidiano, com seus colegas. Esse tipo de ação é responsável pela propagação do conhecimento sobre o tema, que estimula a equipe.</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Formar lideranças inclusivas</strong></h3>
+
+
+
+<p>🔹Os gestores devem agir como exemplo para os colaboradores, além de promover pessoalmente a igualdade entre todos, incluindo eles próprios.</p>
+
+
+
+<p>🔹Os líderes são os responsáveis por incentivar o treinamento inclusivo, e promover a adoção dessa postura no dia a dia da empresa.</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Equiparar salários e estimular protagonismo feminino</strong></h3>
+
+
+
+<p>🔹A desigualdade salarial é muito comum entre os gêneros, historicamente, mulheres recebem um salário menor para executar a mesma função que um homem, isso ainda ocorre atualmente, de modo menos recorrente, porém devido ao preconceito contra o gênero feminino. Um dos principais motivos disso, é o fato das mulheres engravidarem e precisarem de licença maternidade, além de muitos ainda as enxergarem como menos capacitadas, ou muito emocionais.</p>
+
+
+
+<p>🔹Para combater essa desigualdade, a ação inicial é no momento do recrutamento, avaliar os profissionais por sua capacidade, e não por sua condição, além de promover a equiparação salarial e incentivar a liderança das mulheres.</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Realizar programas de desenvolvimento para grupos minoritários&nbsp;</strong></h3>
+
+
+
+<p>🔹Antes de começarmos esse bloco, vamos invalidar um termo que ainda é muito usado: “grupos minoritários”. Na verdade os grupos não são minoritários, eles na realidade fazem parte de uma maioria que é colocada à margem da sociedade, por diferentes camadas de preconceito. Por isso, é importante utilizar o termo correto ao se referir a esse grupo, tratando-os como “grupos minorizados”. Estes também são prejudicados no mercado de trabalho, assim como as mulheres, e democratizar o acesso às mesmas oportunidades, é essencial para alcançar a igualdade.</p>
+
+
+
+<p>🔹Para isso, existem em diferentes organizações os programas de desenvolvimento individual para incentivar a inclusão e possibilitar o nivelamento dos profissionais, mesmo que já formados.</p>
+
+
+
+<p></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Criar comitês de diversidade e/ou grupos de afinidade&nbsp;</strong></h3>
+
+
+
+<p>🔹Igualmente visando atender às necessidades de diversos colaboradores, é interessante a aplicação de um <a href="https://www.handtalk.me/br/blog/comite-de-diversidade/" target="_blank" rel="noopener" title="">comitê de diversidade</a>, que fique à frente das iniciativas inclusivas no ambiente de trabalho.</p>
+
+
+
+<p>🔹Além de possuir a capacidade de acolher os colaboradores e proporcionar um ambiente de discussões e esclarecimento de dúvidas acerca do tema.</p>
+
+
+
+<p></p>
+
+
+
+<h2 class="wp-block-heading">Construindo um futuro mais justo e igualitário</h2>
+
+
+
+<p>Mesmo muito parecidos existem objetivos distintos entre igualdade e equidade, mas ambos possuem sua importância dentro de nossa sociedade. Respeitar a <a href="https://www.handtalk.me/br/blog/diversidade-e-inclusao/" target="_blank" rel="noopener" title="">diversidade e celebrar as diferenças</a> é o que torna o mundo um lugar mais justo e melhor.</p>
+
+
+
+<p>Se quiser saber mais sobre o assunto e até mesmo iniciar ações que possam transformar o seu ambiente de trabalho, faça o download gratuito do nosso e-Book com <a href="https://acessibilidade.handtalk.me/ebook-5-dinamicas-d-e-i" target="_blank" rel="noopener" title="">5 Dinâmicas para promover a cultura da diversidade e inclusão</a>.</p>
+
+
+
+<div style="height:42px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://acessibilidade.handtalk.me/ebook-5-dinamicas-d-e-i?utm_source=landing-page&amp;utm_medium=organic&amp;utm_term=&amp;utm_content=ebook-dinamicas-d-e-i-bp-igualdade-equidade&amp;utm_campaign=material-rico" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="750" height="160" src="https://www.handtalk.me/br/wp-content/uploads/sites/8/2021/12/divulgacao-ebook-d_i-banner-blog-1.png" alt="Fundo azul. Do lado esquerdo , o mockup do ebook. No centro e do lado direito, está escrito" class="wp-image-7172" style="width:840px;height:auto" srcset="https://www.handtalk.me/br/wp-content/uploads/sites/8/2021/12/divulgacao-ebook-d_i-banner-blog-1.png 750w, https://www.handtalk.me/br/wp-content/uploads/sites/8/2021/12/divulgacao-ebook-d_i-banner-blog-1-300x64.png 300w" sizes="auto, (max-width: 750px) 100vw, 750px" /></a></figure>
+                  </div>
+
+        <footer class="ht-post__footer">
+                      <div class="ht-post__tags" aria-label="Tags">
+              <span class="ht-post__tags-label">Tags:</span>
+              <a href="https://www.handtalk.me/br/blog/tag/diversidade/" rel="tag">diversidade</a> <a href="https://www.handtalk.me/br/blog/tag/equidade/" rel="tag">equidade</a> <a href="https://www.handtalk.me/br/blog/tag/equidade-no-trabalho/" rel="tag">equidade no trabalho</a> <a href="https://www.handtalk.me/br/blog/tag/igualdade/" rel="tag">igualdade</a> <a href="https://www.handtalk.me/br/blog/tag/igualdade-no-trabalho/" rel="tag">igualdade no trabalho</a> <a href="https://www.handtalk.me/br/blog/tag/inclusao/" rel="tag">inclusão</a> <a href="https://www.handtalk.me/br/blog/tag/liderancas-inclusivas/" rel="tag">lideranças inclusivas</a> <a href="https://www.handtalk.me/br/blog/tag/preconceito/" rel="tag">preconceito</a>            </div>
+          
+                  </footer>
+
+      </article>
+
+              <nav class="ht-post-nav" aria-label="Navegação entre posts">
+          <div class="ht-post-nav__inner">
+                          <a class="ht-post-nav__item ht-post-nav__item--prev" href="https://www.handtalk.me/br/blog/texto-alternativo-alt/" rel="prev">
+                <span class="ht-post-nav__label">← Post anterior</span>
+                <span class="ht-post-nav__title">Texto alternativo: o que é, como elaborar e adicionar Alt Text</span>
+              </a>
+                                      <a class="ht-post-nav__item ht-post-nav__item--next" href="https://www.handtalk.me/br/blog/preconceito-linguistico/" rel="next">
+                <span class="ht-post-nav__label">Próximo post →</span>
+                <span class="ht-post-nav__title">Preconceito linguístico: o que é, exemplos e como combater?</span>
+              </a>
+                      </div>
+        </nav>
+      
+      
+    </div>
+  </div>
+</div>
+
+<button type="button" class="ht-back-to-top" aria-label="Voltar ao topo" hidden data-back-to-top>
+  <span aria-hidden="true">↑</span>
+</button>
+
+<script>
+  /* ht-post-early — exclude from WP Rocket delay JS for immediate progress bar */
+  (function () {
+    var bar = document.querySelector('[data-progress-bar]');
+    var content = document.querySelector('[data-post-content]');
+    if (bar && content) {
+      var updateProgress = function () {
+        var rect = content.getBoundingClientRect();
+        var start = rect.top + window.scrollY - window.innerHeight * 0.25;
+        var end = rect.top + window.scrollY + rect.height - window.innerHeight * 0.5;
+        var progress = (window.scrollY - start) / (end - start);
+        progress = Math.max(0, Math.min(1, progress));
+        bar.style.transform = 'scaleX(' + progress + ')';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      updateProgress();
+    }
+
+    var backToTop = document.querySelector('[data-back-to-top]');
+    if (backToTop) {
+      var toggleBackToTop = function () {
+        backToTop.hidden = window.scrollY <= 800;
+      };
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      toggleBackToTop();
+    }
+  })();
+</script>
+
+			</main><!-- /#main -->
+
+
+			
+			<footer class="new_footer new_footer_desktop">
+			  <div class="custom_container">
+			    <nav aria-label="Links úteis do Site">
+			      			      <section>
+			        <h2>Soluções</h2>
+			        <ul id="menu-solucoes" class="footer-menu"><li id="menu-item-11230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11230"><a href="https://www.handtalk.me/br/plugin/">Hand Talk Plugin</a></li>
+<li id="menu-item-11231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11231"><a href="https://www.handtalk.me/br/aplicativo/">Hand Talk App</a></li>
+</ul>			      </section>
+						      <section>
+			        <h2>A Hand Talk</h2>
+			        <ul id="menu-a-hand-talk" class="footer-menu"><li id="menu-item-11237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11237"><a href="https://www.handtalk.me/br/sobre/">Sobre nós</a></li>
+<li id="menu-item-11238" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11238"><a href="https://handtalk.gupy.io/">Carreiras</a></li>
+</ul>			      </section>
+						      <section>
+			        <h2>Eventos</h2>
+			        <ul id="menu-eventos" class="footer-menu"><li id="menu-item-11232" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11232"><a href="https://linkfestival.me">Link Festival</a></li>
+<li id="menu-item-11233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11233"><a href="https://www.handtalk.me/br/cafe-acessivel-td-impacta/">Café Acessível</a></li>
+</ul>			      </section>
+						      <section>
+			        <h2>Publicações</h2>
+			        <ul id="menu-publicacoes" class="footer-menu"><li id="menu-item-12079" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12079"><a href="https://www.handtalk.me/br/conteudos">Conteúdos</a></li>
+<li id="menu-item-12080" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12080"><a href="https://www.handtalk.me/br/blog">Blog</a></li>
+</ul>			      </section>
+						      <section>
+			        <h2>Ajuda</h2>
+			        <ul id="menu-ajuda" class="footer-menu"><li id="menu-item-11234" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11234"><a href="https://www.handtalk.me/br/ajudaacessibilidade/">Acessibilidade</a></li>
+<li id="menu-item-11235" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11235"><a href="https://suporte.handtalk.me/hc/pt-br">Central de ajuda</a></li>
+<li id="menu-item-11236" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11236"><a href="https://suporte.handtalk.me/hc/pt-br/articles/51820168459540-Pol%C3%ADtica-de-Privacidade-do-site-da-Hand-Talk">Política de Privacidade</a></li>
+</ul>			      </section>
+						    </nav>
+
+			  </div>
+			  <div class="cnpj_container">
+			    <div class="custom_container">
+			      <div class="cnpj_wrapper">
+			        <p>Copyright©2026 Hand Talk. Todos os direitos reservados.</p>
+			        <p>Hand Talk Tecnologia LTDA © inscrita no CNPJ/MF sob o nº 16.918.665/0001-19.</p>
+			      </div>
+			    </div>
+			  </div>
+			  <div class="footer_bottom">
+			    <div class="custom_container">
+			      			      <a href="https://handtalk.me/" aria-label="Ir para homepage">
+			        <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/handtalk-ia.svg" alt="Hand Talk - feito com coração e IA" aria-hidden="true">
+			      </a>
+			      <div class="footer_bottom_social footer_bottom_social_desktop_mobile">
+			        <ul>
+			          <li><a href="https://www.facebook.com/handtalkBR"><img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-facebook.png" alt="ícone facebook"></a></li>
+			          <li><a href="https://www.instagram.com/handtalkbr/"><img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-instagram.png" alt="ícone instagram"></a></li>
+			          <li><a href="https://www.linkedin.com/company/hand-talk/"><img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-linkedin.png" alt="ícone linkedin"></a></li>
+			          <li><a href="https://www.youtube.com/user/HandTalkTV/videos"><img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/icon-yt.png" alt="Ícone youtube"></a></li>
+			        </ul>
+			      </div>
+
+			      			      <div class="language-selector">
+			        <button
+			          type="button"
+			          class="language-toggle"
+			          aria-haspopup="listbox"
+			          aria-expanded="false"
+			          aria-controls="language-options-list"
+			          aria-label="Mudar idioma">
+			          <span>Português - Brasil</span>
+			          <span class="language-flag-wrapper">
+			            <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/pt-br.png" alt="" width="24" height="24" loading="lazy">
+			          </span>
+			        </button>
+			        <ul id="language-options-list" class="language-options" role="listbox">
+			          <li role="option">
+			            <a href="/en/blog/">
+			              <span>English - USA</span>
+			              <span class="language-flag-wrapper">
+			                <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/en-us.png" alt="" width="24" height="24" loading="lazy">
+			              </span>
+			            </a>
+			          </li>
+			        </ul>
+			      </div>
+
+			      <script type="rocketlazyloadscript">
+			        (function () {
+			          var sel = document.querySelector('.language-selector');
+			          if (!sel) return;
+			          var btn = sel.querySelector('.language-toggle');
+			          var opts = sel.querySelector('.language-options');
+			          if (!btn || !opts) return;
+
+			          btn.addEventListener('click', function (e) {
+			            e.stopPropagation();
+			            var isOpen = opts.classList.toggle('show');
+			            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+			          });
+
+			          document.addEventListener('click', function (e) {
+			            if (!sel.contains(e.target)) {
+			              opts.classList.remove('show');
+			              btn.setAttribute('aria-expanded', 'false');
+			            }
+			          });
+
+			          document.addEventListener('keydown', function (e) {
+			            if (e.key === 'Escape' && opts.classList.contains('show')) {
+			              opts.classList.remove('show');
+			              btn.setAttribute('aria-expanded', 'false');
+			              btn.focus();
+			            }
+			          });
+			        })();
+			      </script>
+			    </div>
+
+			  </div>
+			</footer>
+
+			<div class="modal fade" id="zoomDetailsModal" tabindex="-1" aria-labelledby="zoomDetailsModalLabel" aria-hidden="true">
+			  <div class="modal-dialog">
+			    <div class="modal-content">
+			      <div class="modal-header">
+			        <h3 class="modal-title" id="zoomDetailsModalLabel">Tamanho do texto</h3>
+			        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			      </div>
+			      <div class="modal-body">
+			        Para aumentar ou diminuir a fonte no nosso site, utilize os atalhos Ctrl+ (para aumentar) e Ctrl- (para diminuir) no seu teclado.			      </div>
+			      <div class="modal-footer">
+			        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+			      </div>
+			    </div>
+			  </div>
+			</div>
+			<script type="text/javascript" async src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/5336d468-3fd3-4707-a216-45449ad0c4ef-loader.js"></script>
+
+			<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/br\/*"},{"not":{"href_matches":["\/br\/wp-*.php","\/br\/wp-admin\/*","\/br\/wp-content\/uploads\/sites\/8\/*","\/br\/wp-content\/*","\/br\/wp-content\/plugins\/*","\/br\/wp-content\/themes\/hand-talk\/*","\/br\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+    <div class="modal fade" id="modal_levantada_de_mao_hand_talk" tabindex="-1" aria-labelledby="modalLevantadaDeMaoHandTalkLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal_levantada_de_mao_hand_talk_label"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+
+            <div role="main" id="levantada-de-mao-hand-talk-76a33dd8d52c9cd02fa3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script defer type="text/javascript" src="https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js"></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function() {
+        new RDStationForms('levantada-de-mao-hand-talk-76a33dd8d52c9cd02fa3', 'UA-42200813-13').createForm();
+      });
+    </script>
+  
+    <div class="modal fade" id="teste_ab_form" tabindex="-1" aria-labelledby="modalLevantadaDeMaoHandTalkLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="teste_ab_form_label"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+
+            <div role="main" id="levantada-de-mao-hand-talk-tp-de-mr-duplicado-teste-7f508d17bc30ff7725d3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js"></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+      new RDStationForms('levantada-de-mao-hand-talk-tp-de-mr-duplicado-teste-7f508d17bc30ff7725d3', 'UA-42200813-13').createForm();
+    </script>
+
+  
+    <div class="modal fade" id="modal_testar_plugin" tabindex="-1" aria-labelledby="modaltestarpluginLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal_testar_plugin_label"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body modal_test_plugin">
+            <div role="main">
+              <p>Clique nos botões, no canto direito da tela, para testar o<strong> <br>Hand Talk Plugin</strong>.</p>
+              <img src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/imgs/plugin-test-buttons.png" alt="teste">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="modal fade" id="form_asl" tabindex="-1" aria-labelledby="modalLevantadaDeMaoHandTalkLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal_levantada_de_mao_hand_talk_label"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div role="main" id="form-english-efa7958f04bad885397b"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script defer type="text/javascript" src="https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js"></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function() {
+        new RDStationForms('form-english-efa7958f04bad885397b', 'UA-42200813-13').createForm();
+      });
+    </script>
+  
+    <div class="modal fade" id="modal_imprensa_hand_talk" tabindex="-1" aria-labelledby="modalImprensaHandTalkLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal_imprensa_hand_talk_label"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+
+            <div role="main" id="imprensa-81adbc0e2cbadeb0e38a"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function() {
+        new RDStationForms('imprensa-81adbc0e2cbadeb0e38a', 'UA-42200813-13').createForm();
+      });
+    </script>
+  
+    <div class="modal fade" id="modal_imprensa_english_version_hand_talk" tabindex="-1" aria-labelledby="modalImprensaEnglishHandTalkLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal_imprensa_english_version_hand_talk_label"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+
+            <div role="main" id="imprensa-english-version-abced3ad8dc00c32e3b1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function() {
+        new RDStationForms('imprensa-english-version-abced3ad8dc00c32e3b1', 'UA-42200813-13').createForm();
+      });
+    </script>
+
+          <!-- Hand Talk -->
+      <script defer src="https://plugin.handtalk.me/web/latest/handtalk.min.js"></script>
+      <script type="rocketlazyloadscript">
+        window.onload = function() {
+          window.ht = new HT({
+            token: "894ad581fb6306c7363cb9c32a5dd9dd",
+            avatar: "HUGO",
+            maxTextSize: 800,
+            align: "top",
+            mobileConfig: {
+              align: "default"
+            },
+            exceptions: ["#rd-close_button-m7cc0x80"],
+            pdfViewer: {
+              enabled: true
+            }
+          });
+        }
+      </script>
+      <!-- End Hand Talk -->
+    <script type="rocketlazyloadscript" data-minify="1" src="https://www.handtalk.me/br/wp-content/cache/min/8/br/wp-content/plugins/metronet-profile-picture/js/mpp-frontend.js?ver=1794424335" id="mpp_gutenberg_tabs-js" defer></script>
+<script type="rocketlazyloadscript" id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"\/br\/contato\/|\/(.+\/)?feed\/?.+\/?|\/(?:.+\/)?embed\/|(\/[^\/]+)?\/(index\\.php\/)?wp\\-json(\/.*|$)|\/br\/hugoadm\/|\/wp-admin\/|\/logout\/|\/hugoadm\/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|php|pdf|html|htm","siteUrl":"https:\/\/www.handtalk.me\/br","onHoverDelay":"100","rateThrottle":"3"};
+</script>
+<script type="rocketlazyloadscript" id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+</script>
+<script type="rocketlazyloadscript" data-minify="1" src="https://www.handtalk.me/br/wp-content/cache/min/8/br/wp-content/themes/hand-talk/assets/js/main.bundle.js?ver=1794424335" id="mainjs-js" defer></script>
+<script id="htjs-js-extra">
+var ajax_object = {"ajax_url":"https:\/\/www.handtalk.me\/br\/wp-admin\/admin-ajax.php","prev":"Anterior","next":"Pr\u00f3ximo","premio_anterior":"Previous Award","premio_proximo":"Pr\u00f3ximo Pr\u00eamio","pagina_anterior":"Pr\u00f3xima P\u00e1gina","pagina_proximo":"P\u00e1gina Anterior"};
+</script>
+<script type="rocketlazyloadscript" src="https://www.handtalk.me/br/wp-content/themes/hand-talk/assets/js/ht.min.js?ver=3.0.2" id="htjs-js" defer></script>
+<script data-minify="1" src="https://www.handtalk.me/br/wp-content/cache/min/8/br/wp-content/themes/hand-talk/assets/js/ht-utm-fields.js?ver=1794424335" id="ht-utm-fields-js" defer></script>
+<script type="rocketlazyloadscript" src="https://www.handtalk.me/br/wp-includes/js/comment-reply.min.js?ver=6.8.3" id="comment-reply-js" async data-wp-strategy="async"></script>
+			<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"865611a09f7a4b2eb7bf92a02802ec99","spa":2}' crossorigin="anonymous"></script>
+</body>
+
+			</html>
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->

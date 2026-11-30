@@ -1,0 +1,8 @@
+loaded_h_0(function(_){var window=this;
+_.kuu=_.x("SC7lYd",[]);
+_.v("SC7lYd");
+var a6L=function(a,b){var c=!1;b.addEventListener("mousedown",()=>{c=!0});b.addEventListener("mouseup",()=>{(0,_.Xo)(()=>{c&&a.Ha("UWckNb").click();c=!1},500)});b.addEventListener("dblclick",()=>{c=!1});document.addEventListener("selectionchange",()=>{c&&window.getSelection()&&window.getSelection().toString().length>0&&(c=!1)})},b6L=class extends _.Zs{constructor(a){super(a.Na);this.IB=null;a=this.Va("VNxLed");a!=null&&this.getData("eflcs").Nb()&&a6L(this,a.Wa())}oa(){this.notify("W4ub6d")}Aa(){this.notify("rId5bd")}wa(){this.notify("Tf6OIc")}ka(){}};
+b6L.prototype.$wa$npAYtf=function(){return this.ka};b6L.prototype.$wa$A6j43c=function(){return this.wa};b6L.prototype.$wa$qsYrDe=function(){return this.Aa};b6L.prototype.$wa$OMITjf=function(){return this.oa};_.at(_.kuu,b6L);
+_.w();
+});
+// Google Inc.
